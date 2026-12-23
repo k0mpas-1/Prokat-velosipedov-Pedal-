@@ -1,0 +1,80 @@
+### 1. Создание заявки: Ольга, bikeId 1, 3 часа, будни, без шлема (ожидаем 201, totalPrice: 405)
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Ольга",
+  "bikeId": 1,
+  "hourCount": 3,
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### 2. Повторный запрос на тот же велосипед (ожидаем 409 Велосипед уже занят)
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Ольга",
+  "bikeId": 1,
+  "hourCount": 3,
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### 3. Создание заявки: Денис, bikeId 3, 5 часов, выходной, со шлемом (ожидаем 201, totalPrice: 1150)
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Денис",
+  "bikeId": 3,
+  "hourCount": 5,
+  "isWeekend": true,
+  "needsHelmet": true
+}
+
+### 4. Пустое имя клиента (ожидаем 400 Укажите имя клиента)
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "",
+  "bikeId": 4,
+  "hourCount": 2,
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### 5. Количество часов строкой (ожидаем 400 Число часов: целое от 1 до 8)
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Иван",
+  "bikeId": 4,
+  "hourCount": "3",
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### 6. Несуществующий bikeId 99 (ожидаем 400 Нет такого велосипеда)
+POST http://localhost:3000/rentals
+Content-Type: application/json
+
+{
+  "customerName": "Иван",
+  "bikeId": 99,
+  "hourCount": 2,
+  "isWeekend": false,
+  "needsHelmet": false
+}
+
+### 7. Фильтрация горных велосипедов (ожидаем 200 и 2 велосипеда)
+GET http://localhost:3000/bikes?type=mountain
+
+### 8. Список всех заявок (ожидаем 200 и 2 созданные заявки; затем перезапусти сервер и нажми ещё раз)
+GET http://localhost:3000/rentals
+
+### 9. Несуществующий маршрут (ожидаем 404 Маршрут не найден)
+GET http://localhost:3000/unknown
